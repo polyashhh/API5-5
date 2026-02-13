@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КТ №5</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="section">
+        <h2>Аудиоплеер</h2>
+        <audio id="myAudio" controls preload="metadata">
+            <source src="" type="audio/mpeg">
+            Ваш браузер не поддерживает аудио элемент.
+        </audio>
+        <div class="media-controls">
+            <button id="playAudio">▶</button>
+            <button id="pauseAudio">⏸</button>
+            <button id="stopAudio">⏹</button>
+            <span>Громкость:</span>
+            <input type="range" id="audioVolume" min="0" max="1" step="0.05" value="0.8">
+            <span id="audioVolumeValue">50%</span>
+        </div>
+
+        <h2 style="margin-top:30px;">Видеоплеер</h2>
+        <video id="myVideo" width="600" controls preload="metadata">
+            Ваш браузер не поддерживает видео.
+        </video>
+        <div class="media-controls">
+            <button id="playVideo">▶</button>
+            <button id="pauseVideo">⏸</button>
+            <button id="stopVideo">⏹</button>
+            <span>Громкость видео:</span>
+            <input type="range" id="videoVolume" min="0" max="1" step="0.05" value="0.8">
+            <span id="videoVolumeValue">50%</span>
+        </div>
+    </div>
+    <div class="section">
+        <h2>Canvas</h2>
+        <div class="canvas-container">
+            <canvas id="myCanvas" width="500" height="300"></canvas>
+        </div>
+        <div class="canvas-controls">
+            <button id="startAnimation">Запустить анимацию</button>
+            <button id="stopAnimation">Остановить</button>
+            <span>Скорость X:</span>
+            <input type="range" id="speedX" min="-5" max="5" step="0.2" value="2">
+            <span>Скорость Y:</span>
+            <input type="range" id="speedY" min="-5" max="5" step="0.2" value="1.5">
+            <span id="speedInfo">(2.0, 1.5)</span>
+        </div>
+    </div>
+    <div class="section">
+        <h2>Загрузка и манипуляции с изображением</h2>
+        <input type="file" id="imageUpload" accept="image/*">
+        <div class="image-controls">
+            <button id="applyFilters">Применить фильтры (размытие, сепия)</button>
+            <button id="resizeImage">Изменить размер (ширина 200px)</button>
+            <button id="cropImage">Обрезать (центр 150x150)</button>
+            <button id="saveImage">Сохранить результат</button>
+        </div>
+        <div class="filter-sliders">
+            <h4>Интерактивные фильтры</h4>
+            <label>Яркость <input type="range" id="brightness" min="0" max="200" value="100"> <span id="brightnessVal">100%</span></label>
+            <label>Контраст <input type="range" id="contrast" min="0" max="200" value="100"> <span id="contrastVal">100%</span></label>
+            <label>Насыщенность <input type="range" id="saturate" min="0" max="200" value="100"> <span id="saturateVal">100%</span></label>
+            <button id="updateLiveFilters">Обновить фильтры</button>
+        </div>
+        <div class="image-preview">
+            <div class="image-preview-item">
+                <h4>Оригинал</h4>
+            </div>
+            <div class="image-preview-item">
+                <h4>Результат</h4>
+                <canvas id="imageCanvas" width="300" height="200"></canvas>
+            </div>
+        </div>
+        <p><small>P.S. Фильтры работают по кнопке "Обновить фильтры".</small></p>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
